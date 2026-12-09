@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Läkemedelsräkning – öva</title>
+  <meta name="description" content="Öva läkemedelsräkning steg för steg. Ingen inloggning, inget sparas utanför din egen webbläsare.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topp">
+    <button class="hem" id="hemknapp" type="button" hidden aria-label="Till startsidan">← Nivåer</button>
+    <h1>Läkemedelsräkning</h1>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div id="ordruta" class="ordruta" role="dialog" aria-live="polite" hidden>
+    <strong id="ordruta-ord"></strong>
+    <p id="ordruta-text"></p>
+    <button type="button" id="ordruta-stang">Stäng</button>
+  </div>
+
+  <footer class="fot">
+    <p>Inget sparas utanför din webbläsare. Ingen inloggning, inga personuppgifter.</p>
+    <p>Övningssida för undervisning. Vid riktig läkemedelshantering gäller alltid ordinationen, Fass och sjuksköterskan.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

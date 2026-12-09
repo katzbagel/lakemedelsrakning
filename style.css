@@ -1,0 +1,222 @@
+:root {
+  --text: #1f1f1f;
+  --dimmad: #4a5558;
+  --bakgrund: #ffffff;
+  --kort: #f1f3f4;
+  --accent: #a3bec5;
+  --accent-ljus: #c6d7db;
+  --mork: #2f4a52;
+  --ratt: #2e6b3f;
+  --ratt-bg: #e3f1e6;
+  --fel: #8a3324;
+  --fel-bg: #f8e6e2;
+  --radie: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bakgrund);
+}
+
+.topp {
+  background: var(--mork);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topp h1 { font-size: 1.2rem; margin: 0; }
+.hem {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: .95rem;
+  cursor: pointer;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+  outline: none;
+}
+
+h2 { font-size: 1.5rem; margin: 0 0 8px; }
+h3 { font-size: 1.15rem; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+
+.ingress { color: var(--dimmad); }
+
+/* Nivåval */
+.nivaer { display: grid; gap: 12px; margin-top: 20px; }
+.niva {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: var(--kort);
+  border: 2px solid transparent;
+  border-radius: var(--radie);
+  padding: 16px 18px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.niva:hover, .niva:focus-visible { border-color: var(--accent); }
+.niva[disabled] { cursor: default; opacity: .55; }
+.niva .nr {
+  flex: 0 0 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid; place-items: center;
+  font-weight: bold; font-size: 1.2rem;
+}
+.niva .namn { font-weight: bold; display: block; }
+.niva .info { color: var(--dimmad); font-size: .95rem; }
+.niva .poang { margin-left: auto; font-size: .9rem; color: var(--dimmad); white-space: nowrap; }
+
+.lage {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0;
+}
+.lage button {
+  font: inherit; font-size: .95rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.lage button[aria-pressed="true"] { background: var(--accent); font-weight: bold; }
+
+/* Uppgift */
+.uppgift {
+  background: var(--kort);
+  border-radius: var(--radie);
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+.uppgift .rad { font-size: 1.15rem; margin-bottom: 6px; }
+.uppgift .fraga { font-weight: bold; font-size: 1.15rem; margin-top: 12px; margin-bottom: 0; }
+
+.las-upp {
+  font: inherit; font-size: .9rem;
+  background: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.steg {
+  border-left: 4px solid var(--accent-ljus);
+  padding: 4px 0 4px 16px;
+  margin: 18px 0;
+}
+.steg.aktiv { border-left-color: var(--mork); }
+.steg.klar { border-left-color: var(--ratt); }
+.steg .stegrubrik { font-weight: bold; color: var(--mork); margin-bottom: 8px; }
+.steg.klar .stegrubrik::after { content: " ✓"; color: var(--ratt); }
+
+.falt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.falt label { min-width: 90px; }
+input[type="text"] {
+  font: inherit; font-size: 1.2rem;
+  width: 8.5em;
+  padding: 10px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: #fff;
+}
+input[type="text"]:focus { outline: 3px solid var(--accent-ljus); border-color: var(--mork); }
+.enhet { font-size: 1.1rem; }
+
+.val { display: grid; gap: 8px; margin: 8px 0; }
+.val button, .knapp {
+  font: inherit;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.val button:hover, .knapp:hover { background: var(--kort); }
+.val button.valt-ratt { background: var(--ratt-bg); border-color: var(--ratt); }
+.val button.valt-fel { background: var(--fel-bg); border-color: var(--fel); }
+.val button[disabled] { cursor: default; }
+
+.knappar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.knapp.primar { background: var(--mork); border-color: var(--mork); color: #fff; font-weight: bold; text-align: center; }
+.knapp.primar:hover { background: #24393f; }
+.knapp.ga-inte { border-style: dashed; }
+
+.aterkoppling {
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0 0;
+}
+.aterkoppling.ratt { background: var(--ratt-bg); border-left: 5px solid var(--ratt); }
+.aterkoppling.fel { background: var(--fel-bg); border-left: 5px solid var(--fel); }
+.aterkoppling.info { background: var(--kort); border-left: 5px solid var(--accent); }
+.aterkoppling p:last-child { margin-bottom: 0; }
+
+.losning { background: #fff; border: 1px solid var(--accent-ljus); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+.losning ol { margin: 0; padding-left: 1.3em; }
+
+.raknare { color: var(--dimmad); font-size: .95rem; }
+
+/* Ordförklaringar */
+.ord {
+  border: none; background: none; padding: 0; font: inherit; color: inherit;
+  text-decoration: underline dotted var(--mork);
+  text-underline-offset: 4px;
+  cursor: help;
+}
+.ordruta {
+  position: fixed;
+  left: 50%; bottom: 20px;
+  transform: translateX(-50%);
+  width: min(92vw, 480px);
+  background: #fff;
+  border: 2px solid var(--mork);
+  border-radius: var(--radie);
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  padding: 14px 18px;
+  z-index: 10;
+}
+.ordruta p { margin: 6px 0 10px; }
+.ordruta button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--kort); cursor: pointer; }
+
+.fot {
+  max-width: 720px; margin: 0 auto; padding: 0 18px 30px;
+  color: var(--dimmad); font-size: .85rem;
+}
+.fot p { margin: 0 0 4px; }
+
+.nollstall {
+  font: inherit; font-size: .85rem;
+  background: none; border: none; color: var(--dimmad);
+  text-decoration: underline; cursor: pointer; padding: 0; margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  main { padding: 16px 14px 32px; }
+  .falt label { min-width: 0; width: 100%; }
+  .niva .poang { display: none; }
+}
