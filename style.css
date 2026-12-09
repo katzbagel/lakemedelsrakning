@@ -241,3 +241,84 @@ table.lista td:empty::after { content: ""; }
   table.lista th, table.lista td { padding: 6px 5px; }
   table.lista tbody th { white-space: normal; }
 }
+
+/* ---------- Version 2: tydligare steg, bilder och rimlighet ---------- */
+
+.stegrad {
+  list-style: none; padding: 0; margin: 16px 0 8px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  counter-reset: steg;
+}
+.stegrad li {
+  counter-increment: steg;
+  font-size: .85rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--kort);
+  color: var(--dimmad);
+}
+.stegrad li::before { content: counter(steg) ". "; font-weight: bold; }
+.stegrad li.nu { background: var(--mork); color: #fff; font-weight: bold; }
+.stegrad li.gjort { background: var(--ratt-bg); color: var(--ratt); }
+.stegrad li.gjort::after { content: " ✓"; }
+
+.steg .stegrubrik { font-size: 1.05rem; }
+.instruktion { background: #fff; border: 1px dashed var(--accent); border-radius: 10px; padding: 10px 12px; }
+.steg.klar { padding-top: 2px; padding-bottom: 2px; margin: 10px 0; }
+.steg.klar .stegrubrik { font-size: .95rem; color: var(--ratt); margin-bottom: 2px; }
+.steg.klar .stegrubrik::after { content: ""; }
+.sammanfattning { margin: 0; font-size: .95rem; }
+
+.uppgift .rad { border-radius: 8px; padding: 2px 6px; margin-left: -6px; transition: background .3s; }
+.uppgift .rad.markerad { background: #fff3c4; box-shadow: 0 0 0 2px #e5c95c; }
+
+/* Enhetstrappan */
+.trappa { background: #fff; border: 1px solid var(--accent-ljus); border-radius: var(--radie); padding: 12px 14px; margin: 12px 0; }
+.trapp-rad { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }
+.trapp-enhet {
+  min-width: 56px; text-align: center;
+  font-size: 1.3rem; font-weight: bold;
+  padding: 10px 8px; border-radius: 10px;
+  border: 2px solid var(--accent); background: var(--kort);
+}
+.trapp-enhet.fran { border-color: var(--mork); border-width: 3px; }
+.trapp-enhet.till { background: var(--mork); color: #fff; border-color: var(--mork); }
+.trapp-pil { display: flex; flex-direction: column; align-items: center; color: var(--dimmad); font-size: 1.3rem; padding: 0 4px; }
+.trapp-pil small { font-size: .75rem; }
+.trapp-pil.aktiv { color: var(--mork); font-weight: bold; }
+.trapp-pil.aktiv small { font-size: .85rem; }
+.trapp-text { text-align: center; margin: 10px 0 0; font-size: .95rem; }
+
+/* Kommat som flyttas */
+.kommabild { background: #fff; border: 1px solid var(--accent-ljus); border-radius: var(--radie); padding: 12px 14px; margin: 10px 0; }
+.komma-rad { display: flex; align-items: center; gap: 3px; margin: 6px 0; flex-wrap: wrap; }
+.komma-etikett { min-width: 90px; font-weight: bold; margin-right: 8px; }
+.siffra {
+  display: inline-grid; place-items: center;
+  width: 32px; height: 40px;
+  border: 1px solid var(--accent); border-radius: 6px;
+  font-size: 1.3rem; font-family: "Courier New", monospace; background: var(--kort);
+}
+.komma { font-size: 1.8rem; font-weight: bold; color: var(--fel); line-height: 1; padding: 0 1px; }
+.komma.ny { color: var(--ratt); }
+.komma-pil { color: var(--dimmad); font-size: .9rem; margin-left: 98px; }
+
+/* Triangeln */
+.triangel-ruta { text-align: center; margin: 8px 0; }
+.triangel { width: 170px; height: auto; }
+.triangel-text { font-size: .9rem; color: var(--dimmad); margin: 2px 0 0; }
+
+/* Rimlighet */
+.tumregler { background: #fff8e1; border: 1px solid #e5c95c; border-radius: var(--radie); padding: 10px 14px; margin: 12px 0; }
+.tumregler summary { cursor: pointer; font-weight: bold; }
+.tumregler ul { margin: 8px 0 0; padding-left: 1.2em; }
+.kolla { font-size: .95rem; }
+.kollega { background: #fff; border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+.kollega p { margin: 0 0 4px; }
+.kollega-rakning { font-family: "Courier New", monospace; font-size: 1.2rem; font-weight: bold; }
+
+@media (max-width: 480px) {
+  .komma-etikett { min-width: 0; width: 100%; }
+  .komma-pil { margin-left: 0; }
+  .trapp-enhet { min-width: 46px; font-size: 1.15rem; }
+}

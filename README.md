@@ -6,16 +6,16 @@ Interaktiv övningssida i läkemedelsräkning för undersköterskeelever (Vårdv
 
 ## Vad sidan gör
 
-- **Nivå 1 – Enhetsomvandling:** g, mg, µg, liter och ml.
-- **Nivå 2 – Antal tabletter:** dos ÷ styrka = mängd. Ungefär var femte uppgift går inte att ge med de tabletter som finns. Då är rätt svar *Det går inte – kontakta sjuksköterskan*.
-- **Nivå 3 – Flytande läkemedel:** hur många ml (OxyNorm 1 mg/ml, Impugan 10 mg/ml, Haldol 2 mg/ml, Alvedon 24 mg/ml).
-- **Nivå 4 – Olika enheter:** gör om dosen till förpackningens enhet först (g → mg, mg → µg).
-- **Nivå 5 – Är svaret rimligt?** Bedöm en kollegas uträkning. Felen som visas är vanliga: styrka ÷ dos, multiplikation, kommafel och glömd enhetsomvandling.
-- **Nivå 6 – Läkemedelslistan:** läs av en fiktiv läkemedelslista och räkna antal per klockslag, mängd per dygn och åtgång per vecka.
-- Två arbetssätt på nivå 2–4: *Steg för steg* (Vad vet jag? → Vad söker jag? → Triangeln → Är svaret rimligt?) eller *Räkna direkt*.
-- Ledtrådar som pekar på vanliga fel: fel håll vid omvandling, kommat på fel plats, styrka ÷ dos i stället för dos ÷ styrka.
-- Efter tre fel visas lösningen steg för steg.
-- Ordförklaringar på understrukna ord och uppläsning (om webbläsaren har svensk röst).
+Nivån är anpassad för undersköterskor: hela tabletter, få och vanliga preparat, enkla enheter och fokus på att bedöma om svaret är rimligt.
+
+1. **Gör om enheter** – först: blir talet större eller mindre? Sedan räkna. Trappan g → mg → µg och kommat som flyttas tre steg visas som bilder.
+2. **Antal tabletter** – dos ÷ styrka. Ibland går dosen inte att ge, då är rätt svar *Det går inte – fråga sjuksköterskan*.
+3. **Rimligt eller inte?** – har kollegan räknat rätt? Om inte: vad blir rätt?
+4. **Flytande läkemedel** – hur många ml (OxyNorm 1 mg/ml, Impugan 10 mg/ml).
+5. **Olika enheter** – gör om dosen först (g → mg, mg → µg), räkna sedan.
+6. **Läkemedelslistan** – läs av en fiktiv lista: antal vid ett klockslag, antal och mg per dygn.
+
+*Steg för steg* visar en stegrad överst (Vad vet jag? → Vad ska jag räkna ut? → Räkna → Är det rimligt?), markerar raderna i uppgiften som ska läsas av, visar triangeln med M täckt och fäller ihop klara steg till en rad. *Räkna direkt* ger bara svarsrutan, men visar alltid rimlighetskollen efteråt.
 
 ## Integritet
 

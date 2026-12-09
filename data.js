@@ -5,13 +5,12 @@
 // Nivå 1: enhetsomvandling.
 // faktor = hur mycket talet multipliceras med när man går från "fran" till "till".
 const OMVANDLINGAR = [
-  { fran: "g",  till: "mg", faktor: 1000,    varden: [0.5, 0.25, 1.5, 2, 0.1, 0.05, 3, 0.75, 1.2, 0.005] },
-  { fran: "mg", till: "g",  faktor: 0.001,   varden: [500, 250, 1500, 2000, 100, 50, 3000, 750, 1200, 5] },
-  { fran: "mg", till: "µg", faktor: 1000,    varden: [0.5, 0.1, 0.25, 0.05, 1, 2, 0.075, 0.025, 1.5, 0.2] },
-  { fran: "µg", till: "mg", faktor: 0.001,   varden: [500, 100, 250, 50, 1000, 2000, 75, 25, 1500, 200] },
-  { fran: "l",  till: "ml", faktor: 1000,    varden: [0.5, 1, 1.5, 2, 0.25, 0.1, 3, 0.75] },
-  { fran: "ml", till: "l",  faktor: 0.001,   varden: [500, 1000, 1500, 2000, 250, 100, 3000, 750] },
-  { fran: "g",  till: "µg", faktor: 1000000, varden: [0.001, 0.0005, 0.002, 0.0001] },
+  { fran: "g",  till: "mg", faktor: 1000,  varden: [0.5, 1, 1.5, 2, 0.25, 0.1] },
+  { fran: "mg", till: "g",  faktor: 0.001, varden: [500, 1000, 1500, 2000, 250, 100] },
+  { fran: "mg", till: "µg", faktor: 1000,  varden: [0.1, 0.05, 0.5, 1] },
+  { fran: "µg", till: "mg", faktor: 0.001, varden: [100, 50, 500, 1000] },
+  { fran: "l",  till: "ml", faktor: 1000,  varden: [0.5, 1, 1.5, 2, 0.25] },
+  { fran: "ml", till: "l",  faktor: 0.001, varden: [500, 1000, 1500, 2000, 250] },
 ];
 
 // Nivå 2: antal tabletter. Varje dos ska gå jämnt upp i hela tabletter eller kapslar.
@@ -19,7 +18,7 @@ const PREPARAT = [
   { namn: "Alvedon",      substans: "paracetamol",  form: "tablett", styrka: 500, enhet: "mg", doser: [500, 1000] },
   { namn: "Furosemid",    substans: "furosemid",    form: "tablett", styrka: 40,  enhet: "mg", doser: [40, 80] },
   { namn: "Furosemid",    substans: "furosemid",    form: "tablett", styrka: 20,  enhet: "mg", doser: [20, 40] },
-  { namn: "Waran",        substans: "warfarin",     form: "tablett", styrka: 2.5, enhet: "mg", doser: [2.5, 5, 7.5] },
+  { namn: "Waran",        substans: "warfarin",     form: "tablett", styrka: 2.5, enhet: "mg", doser: [2.5, 5] },
   { namn: "Metformin",    substans: "metformin",    form: "tablett", styrka: 500, enhet: "mg", doser: [500, 1000] },
   { namn: "Enalapril",    substans: "enalapril",    form: "tablett", styrka: 5,   enhet: "mg", doser: [5, 10] },
   { namn: "Enalapril",    substans: "enalapril",    form: "tablett", styrka: 10,  enhet: "mg", doser: [10, 20] },
@@ -45,24 +44,18 @@ const GAR_INTE = [
 
 // Nivå 3: flytande läkemedel. Styrka anges per ml. Doser ger jämna ml.
 const FLYTANDE = [
-  { namn: "OxyNorm", beredning: "oral lösning",    styrka: 1,  enhet: "mg", doser: [2.5, 5, 10] },
-  { namn: "Impugan", beredning: "orala droppar",   styrka: 10, enhet: "mg", doser: [20, 40] },
-  { namn: "Haldol",  beredning: "oral lösning",    styrka: 2,  enhet: "mg", doser: [0.5] },
-  { namn: "Alvedon", beredning: "oral suspension", styrka: 24, enhet: "mg", doser: [480, 960] },
+  { namn: "OxyNorm", beredning: "oral lösning",  styrka: 1,  enhet: "mg", doser: [2.5, 5, 10] },
+  { namn: "Impugan", beredning: "orala droppar", styrka: 10, enhet: "mg", doser: [20, 40] },
 ];
 
 // Nivå 4: ordinationen och förpackningen har olika enheter.
 // ordDos/ordEnhet = det som står i ordinationen. styrka/enhet = det som står på förpackningen.
 const OLIKA_ENHETER = [
-  { namn: "Levaxin",   form: "tablett", styrka: 50,  enhet: "µg", ordDos: 0.1,  ordEnhet: "mg" },
-  { namn: "Levaxin",   form: "tablett", styrka: 100, enhet: "µg", ordDos: 0.1,  ordEnhet: "mg" },
-  { namn: "Levaxin",   form: "tablett", styrka: 75,  enhet: "µg", ordDos: 0.15, ordEnhet: "mg" },
-  { namn: "Levaxin",   form: "tablett", styrka: 100, enhet: "µg", ordDos: 0.2,  ordEnhet: "mg" },
-  { namn: "Levaxin",   form: "tablett", styrka: 50,  enhet: "µg", ordDos: 0.05, ordEnhet: "mg" },
-  { namn: "Alvedon",   form: "tablett", styrka: 500, enhet: "mg", ordDos: 1,    ordEnhet: "g" },
-  { namn: "Alvedon",   form: "tablett", styrka: 500, enhet: "mg", ordDos: 0.5,  ordEnhet: "g" },
-  { namn: "Metformin", form: "tablett", styrka: 500, enhet: "mg", ordDos: 1,    ordEnhet: "g" },
-  { namn: "Haldol", flytande: true, beredning: "oral lösning", styrka: 2, enhet: "mg", ordDos: 500, ordEnhet: "µg" },
+  { namn: "Alvedon",   form: "tablett", styrka: 500, enhet: "mg", ordDos: 1,   ordEnhet: "g" },
+  { namn: "Alvedon",   form: "tablett", styrka: 500, enhet: "mg", ordDos: 0.5, ordEnhet: "g" },
+  { namn: "Metformin", form: "tablett", styrka: 500, enhet: "mg", ordDos: 1,   ordEnhet: "g" },
+  { namn: "Levaxin",   form: "tablett", styrka: 50,  enhet: "µg", ordDos: 0.1, ordEnhet: "mg" },
+  { namn: "Levaxin",   form: "tablett", styrka: 100, enhet: "µg", ordDos: 0.1, ordEnhet: "mg" },
 ];
 
 const OLIKA_GAR_INTE = [
@@ -102,7 +95,7 @@ const ORDLISTA = {
   "oral lösning": "Flytande läkemedel som man sväljer. Styrkan anges i mg per ml.",
   "dygn": "24 timmar.",
   "läkemedelslista": "Listan över patientens läkemedel med styrka och antal vid varje klockslag.",
-  "rimligt": "Att svaret verkar stämma. Fler än 2–3 tabletter per gång är ovanligt – räkna då en gång till.",
+  "rimligt": "Att svaret verkar stämma. Oftast ger man 1 eller 2 tabletter. Fler än så: räkna igen och fråga sjuksköterskan.",
 };
 
 const ENHETSNAMN = { "g": "gram", "mg": "milligram", "µg": "mikrogram", "l": "liter", "ml": "milliliter" };
