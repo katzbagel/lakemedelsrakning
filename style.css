@@ -220,3 +220,24 @@ input[type="text"]:focus { outline: 3px solid var(--accent-ljus); border-color: 
   .falt label { min-width: 0; width: 100%; }
   .niva .poang { display: none; }
 }
+
+/* Läkemedelslista (nivå 6) */
+table.lista {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+table.lista caption { text-align: left; font-weight: bold; padding: 0 0 8px; }
+table.lista th, table.lista td { border: 1px solid var(--accent); padding: 8px 10px; }
+table.lista thead th { background: var(--accent-ljus); text-align: center; }
+table.lista tbody th { text-align: left; font-weight: normal; white-space: nowrap; }
+table.lista td { text-align: center; font-size: 1.1rem; }
+table.lista td:empty::after { content: ""; }
+
+@media (max-width: 480px) {
+  table.lista { font-size: .9rem; }
+  table.lista th, table.lista td { padding: 6px 5px; }
+  table.lista tbody th { white-space: normal; }
+}
