@@ -15,6 +15,8 @@ Nivån är anpassad för undersköterskor: hela tabletter, få och vanliga prepa
 5. **Olika enheter** – gör om dosen först (g → mg, mg → µg), räkna sedan.
 6. **Läkemedelslistan** – läs av en fiktiv lista: antal vid ett klockslag, antal och mg per dygn.
 
+★ **Utmaning: infusion och spädning** – för elever som vill läsa vidare till sjuksköterska: timmar till minuter, infusionstid, dropphastighet, pumphastighet (ml/h), när infusionen är klar, spädning (Vf × Sf = Ve × Se) och viktbaserad dos med dropphastighet. Knappen *Visa formel* ger formeln, och efter två fel visas hela uträkningen.
+
 *Steg för steg* visar en stegrad överst (Vad vet jag? → Vad ska jag räkna ut? → Räkna → Är det rimligt?), markerar raderna i uppgiften som ska läsas av, visar triangeln med M täckt och fäller ihop klara steg till en rad. *Räkna direkt* ger bara svarsrutan, men visar alltid rimlighetskollen efteråt.
 
 ## Integritet

@@ -322,3 +322,8 @@ table.lista td:empty::after { content: ""; }
   .komma-pil { margin-left: 0; }
   .trapp-enhet { min-width: 46px; font-size: 1.15rem; }
 }
+
+/* Utmaning */
+.utmaning-rubrik { margin: 18px 0 0; font-weight: bold; color: var(--dimmad); }
+.niva.utmaning { background: #fff8e1; border-color: #e5c95c; }
+.niva.utmaning .nr { background: #e5c95c; }

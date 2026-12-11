@@ -213,14 +213,16 @@ const NIVAER = [
   { nr: 4, namn: "Flytande läkemedel", info: "Hur många ml?" },
   { nr: 5, namn: "Olika enheter", info: "Gör om först, räkna sedan" },
   { nr: 6, namn: "Läkemedelslistan", info: "Läs av och räkna" },
+  { nr: 7, namn: "Utmaning: infusion och spädning", info: "För dig som vill läsa vidare till sjuksköterska", utmaning: true },
 ];
 
 function visaStart() {
   S.niva = null;
   hemknapp.hidden = true;
   const lista = NIVAER.map((n) => `
-    <button type="button" class="niva" data-niva="${n.nr}">
-      <span class="nr">${n.nr}</span>
+    ${n.utmaning ? '<p class="utmaning-rubrik">Vill du ha mer?</p>' : ""}
+    <button type="button" class="niva ${n.utmaning ? "utmaning" : ""}" data-niva="${n.nr}">
+      <span class="nr">${n.utmaning ? "★" : n.nr}</span>
       <span><span class="namn">${n.namn}</span><span class="info">${n.info}</span></span>
       <span class="poang">${statistik[n.nr] || 0} klara</span>
     </button>`).join("");
@@ -254,12 +256,13 @@ function nyUppgift() {
   else if (S.niva === 4) nyMangdUppgift(4);
   else if (S.niva === 5) nyMangdUppgift(5);
   else if (S.niva === 6) nyLista();
+  else if (S.niva === 7) nyUtmaning();
   window.scrollTo(0, 0);
 }
 
 function rubrik(niva) {
   const n = NIVAER.find((x) => x.nr === niva);
-  return `<h2>${n.namn}</h2><p class="raknare">Nivå ${n.nr} · Klara: ${statistik[niva] || 0}</p>`;
+  return `<h2>${n.namn}</h2><p class="raknare">${n.utmaning ? "Utmaning" : `Nivå ${n.nr}`} · Klara: ${statistik[niva] || 0}</p>`;
 }
 
 function visaNyUppgiftKnapp() {
@@ -985,6 +988,192 @@ function nyLista() {
   document.getElementById("kontrollera").addEventListener("click", kolla);
   vidEnter(input, kolla);
   input.focus();
+}
+
+/* ================= Utmaning: infusion och spädning ================= */
+// För elever som vill läsa vidare till sjuksköterska. Alla tal slumpas så att svaren blir jämna.
+
+function heltal(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
+function tva(n) { return String(n).padStart(2, "0"); }
+function klockslag(totMin) { return `${tva(Math.floor(totMin / 60) % 24)}.${tva(totMin % 60)}`; }
+function timMin(min) { return { h: Math.floor(min / 60), m: min % 60 }; }
+function timMinText(min) { const t = timMin(min); return `${t.h} h ${t.m} min`; }
+function slumpStart() { return heltal(7 * 12, 18 * 12) * 5; } // mellan 07.00 och 18.00, jämna 5 minuter
+
+// Läser ett klockslag som 10.35, 10:35 eller 1035. Returnerar minuter efter midnatt.
+function lasKlockslag(text) {
+  const m = String(text).trim().match(/^(\d{1,2})\s*[.:,]?\s*(\d{2})$/);
+  if (!m) return NaN;
+  const h = Number(m[1]), mi = Number(m[2]);
+  if (h > 23 || mi > 59) return NaN;
+  return h * 60 + mi;
+}
+
+const LOSNINGAR = ["NaCl 9 mg/ml", "Ringer-Acetat", "Glukos 50 mg/ml"];
+
+const SPADNING = [
+  { namn: "Morfin",  styrka: 10, vol: 1, mal: 1,   doser: [2, 3, 4, 5] },
+  { namn: "Morfin",  styrka: 10, vol: 2, mal: 2,   doser: [2, 4, 6] },
+  { namn: "Petidin", styrka: 50, vol: 3, mal: 7.5, doser: [30, 45, 60] },
+];
+
+const FORMLER = {
+  timmar: "minuter = timmar × 60",
+  infusionstid: "droppar = ml × 20<br>minuter = droppar ÷ dr/min<br>Gör sedan om minuterna till timmar och minuter.",
+  dropp: "droppar = ml × 20<br>dr/min = droppar ÷ minuter",
+  pump: "ml/h = ml ÷ timmar<br>30 min = 0,5 h",
+  klar: "droppar = ml × 20<br>minuter = droppar ÷ dr/min<br>Lägg till tiden på starttiden.",
+  spadning: "Vf × Sf = Ve × Se<br>(volym före × styrka före = volym efter × styrka efter)<br>NaCl att tillsätta = Ve − Vf<br>ml att ge = dos ÷ ny styrka",
+  viktdos: "dos (mg) = mg/kg × vikt<br>ml = dos ÷ styrka<br>droppar = ml × 20<br>dr/min = droppar ÷ minuter",
+};
+
+function byggUtmaning() {
+  const typ = slump(["timmar", "infusionstid", "dropp", "pump", "klar", "spadning", "viktdos"]);
+  const u = { typ };
+
+  if (typ === "timmar") {
+    const h = slump([0.25, 0.4, 0.45, 0.5, 0.75, 0.8, 1.2, 1.5, 1.8, 2.2, 2.5]);
+    u.text = `Gör om <strong>${tal(h)} timmar</strong> till minuter.`;
+    u.falt = [{ id: "a", etikett: `${tal(h)} timmar =`, enhet: "min", svar: rund(h * 60) }];
+    u.losning = `${tal(h)} × 60 = ${tal(rund(h * 60))} min`;
+  }
+
+  else if (typ === "infusionstid" || typ === "klar") {
+    let rate, min, ml;
+    do {
+      rate = slump([60, 80, 100, 120]);
+      min = heltal(6, 48) * 5;
+      ml = (min * rate) / 20;
+    } while (!Number.isInteger(ml) || ml % 10 !== 0 || ml > 1500);
+    const dr = ml * 20;
+    if (typ === "infusionstid") {
+      u.text = `Hur lång tid tar det att ge <strong>${ml} ml</strong> som infusion?<br>Hastighet: ${rate} dr/min. 1 ml = 20 droppar.`;
+      const t = timMin(min);
+      u.falt = [
+        { id: "a", etikett: "Timmar", enhet: "h", svar: t.h },
+        { id: "b", etikett: "Minuter", enhet: "min", svar: t.m },
+      ];
+      u.losning = `${ml} × 20 = ${dr} dr<br>${dr} ÷ ${rate} = ${min} min<br>${min} min = <strong>${timMinText(min)}</strong>`;
+    } else {
+      const start = slumpStart();
+      u.text = `Ge <strong>${ml} ml</strong> vid ${rate} dr/min. 1 ml = 20 droppar.<br>Infusionen startar kl <strong>${klockslag(start)}</strong>. När är den klar?`;
+      u.falt = [{ id: "a", etikett: "Klar kl", enhet: "", svar: start + min, klocka: true }];
+      u.losning = `${ml} × 20 = ${dr} dr<br>${dr} ÷ ${rate} = ${min} min = ${timMinText(min)}<br>${klockslag(start)} + ${timMinText(min)} = <strong>kl ${klockslag(start + min)}</strong>`;
+    }
+  }
+
+  else if (typ === "dropp") {
+    let time, rate, vol;
+    do {
+      time = slump([30, 40, 50, 60, 90, 120]);
+      rate = heltal(30, 120);
+      vol = (rate * time) / 20;
+    } while (!Number.isInteger(vol) || vol % 10 !== 0 || vol > 1000);
+    const start = slumpStart();
+    u.text = `Ge <strong>${vol} ml ${slump(LOSNINGAR)}</strong>. Infusionen ska gå från kl ${klockslag(start)} till kl ${klockslag(start + time)}.<br>1 ml = 20 droppar. Vilken dropphastighet ställer du in?`;
+    u.falt = [{ id: "a", etikett: "Dropphastighet", enhet: "dr/min", svar: rate }];
+    u.losning = `Tid: ${klockslag(start)}–${klockslag(start + time)} = ${time} min<br>${vol} × 20 = ${vol * 20} dr<br>${vol * 20} ÷ ${time} = <strong>${rate} dr/min</strong>`;
+  }
+
+  else if (typ === "pump") {
+    let rate, tid, vol;
+    do {
+      rate = slump([50, 80, 100, 125, 150, 200, 250]);
+      tid = slump([[1, 0], [1, 30], [2, 0], [2, 30], [3, 0], [4, 0]]);
+      vol = rate * (tid[0] + tid[1] / 60);
+    } while (!Number.isInteger(vol) || vol % 10 !== 0);
+    const dec = tid[0] + tid[1] / 60;
+    u.text = `Ge <strong>${vol} ml</strong> på <strong>${tid[0]} h ${tid[1]} min</strong> med infusionspump.<br>Vilken hastighet ställer du in?`;
+    u.falt = [{ id: "a", etikett: "Hastighet", enhet: "ml/h", svar: rate }];
+    u.losning = `${tid[0]} h ${tid[1]} min = ${tal(dec)} h<br>${vol} ÷ ${tal(dec)} = <strong>${rate} ml/h</strong>`;
+  }
+
+  else if (typ === "spadning") {
+    const p = slump(SPADNING);
+    const dos = slump(p.doser);
+    const tot = p.styrka * p.vol;
+    const ve = rund(tot / p.mal);
+    const tillsats = rund(ve - p.vol);
+    const ge = rund(dos / p.mal);
+    u.text = `${p.namn} injektionsvätska ${tal(p.styrka)} mg/ml, ampull ${p.vol} ml.<br>Späd <strong>hela ampullen</strong> till <strong>${tal(p.mal)} mg/ml</strong> med NaCl 9 mg/ml.<br>Patienten ska få <strong>${dos} mg</strong> i.v.`;
+    u.falt = [
+      { id: "a", etikett: "a) NaCl att tillsätta", enhet: "ml", svar: tillsats },
+      { id: "b", etikett: "b) Du ger", enhet: "ml", svar: ge },
+    ];
+    u.losning = `Vf × Sf = ${p.vol} × ${tal(p.styrka)} = ${tal(tot)} mg i ampullen<br>Ve = ${tal(tot)} ÷ ${tal(p.mal)} = ${tal(ve)} ml<br>a) ${tal(ve)} − ${p.vol} = <strong>${tal(tillsats)} ml NaCl</strong><br>b) ${dos} ÷ ${tal(p.mal)} = <strong>${tal(ge)} ml</strong>`;
+  }
+
+  else { // viktdos
+    let mgkg, w, time, dos, vol, rate;
+    do {
+      mgkg = slump([15, 20, 25]);
+      w = slump([20, 24, 28, 30, 32, 36, 40, 48, 50, 60]);
+      time = slump([30, 40, 45, 50, 60]);
+      dos = mgkg * w;
+      vol = dos / 5;
+      rate = (vol * 20) / time;
+    } while (!Number.isInteger(vol) || !Number.isInteger(rate) || dos > 1000);
+    const start = slumpStart();
+    u.text = `Metronidazol infusionsvätska 5 mg/ml. Ordination <strong>${mgkg} mg/kg</strong>. Patienten väger <strong>${w} kg</strong>.<br>Infusionen ska gå från kl ${klockslag(start)} till kl ${klockslag(start + time)}. 1 ml = 20 droppar.<br>Vilken dropphastighet ställer du in?`;
+    u.falt = [{ id: "a", etikett: "Dropphastighet", enhet: "dr/min", svar: rate }];
+    u.losning = `Dos: ${mgkg} × ${w} = ${dos} mg<br>Volym: ${dos} ÷ 5 = ${vol} ml<br>Droppar: ${vol} × 20 = ${vol * 20} dr<br>Tid: ${time} min<br>${vol * 20} ÷ ${time} = <strong>${rate} dr/min</strong>`;
+  }
+  return u;
+}
+
+function nyUtmaning() {
+  S.uppgift = byggUtmaning();
+  const u = S.uppgift;
+  app.innerHTML = `
+    ${rubrik(7)}
+    <p class="ingress">Infusioner och spädning är sjuksköterskans uppgifter. Övningarna är för dig som vill läsa vidare.</p>
+    <div class="uppgift"><p class="rad">${u.text}</p></div>
+    <div id="arbete">
+      ${u.falt.map((f) => f.klocka
+        ? `<div class="falt"><label for="falt-${f.id}">${f.etikett}</label><input type="text" id="falt-${f.id}" inputmode="decimal" autocomplete="off" placeholder="tt.mm"></div>`
+        : svarsFalt(`falt-${f.id}`, f.enhet, f.etikett)).join("")}
+      <div class="knappar">
+        <button type="button" class="knapp primar" id="kontrollera">Svara</button>
+        <button type="button" class="knapp" id="formel">Visa formel</button>
+      </div>
+      <div id="formelruta"></div>
+      <div id="fb"></div>
+    </div>
+    <div id="efter"></div>`;
+
+  document.getElementById("formel").addEventListener("click", () => {
+    document.getElementById("formelruta").innerHTML = `<div class="aterkoppling info"><p>${FORMLER[u.typ]}</p></div>`;
+  });
+
+  const kolla = () => {
+    if (S.klar) return;
+    const fb = document.getElementById("fb");
+    const varden = u.falt.map((f) => {
+      const t = document.getElementById(`falt-${f.id}`).value;
+      return f.klocka ? lasKlockslag(t) : lasTal(t);
+    });
+    if (varden.some((v) => isNaN(v))) {
+      aterkoppling(fb, "info", u.falt.some((f) => f.klocka) ? "<p>Skriv klockslaget som tt.mm, till exempel 10.35.</p>" : "<p>Fyll i alla rutor med tal.</p>");
+      return;
+    }
+    const ratt = u.falt.map((f, i) => (f.klocka ? varden[i] % 1440 === f.svar % 1440 : lika(varden[i], f.svar)));
+    if (ratt.every(Boolean)) {
+      aterkoppling(fb, "ratt", `<p><strong>Rätt!</strong></p><div class="losning">${u.losning}</div>`);
+      klar(true);
+      return;
+    }
+    S.fel++;
+    const vilka = u.falt.length > 1 ? `<p>${u.falt.map((f, i) => `${f.etikett}: ${ratt[i] ? "rätt ✓" : "inte rätt"}`).join("<br>")}</p>` : "";
+    if (S.fel >= 2) {
+      aterkoppling(fb, "fel", `${vilka}<div class="losning"><strong>Så här räknar du:</strong><p>${u.losning}</p></div>`);
+      klar(false);
+    } else {
+      aterkoppling(fb, "fel", `${vilka}<p>Försök igen. Tryck på <em>Visa formel</em> om du vill ha hjälp.</p>`);
+    }
+  };
+  document.getElementById("kontrollera").addEventListener("click", kolla);
+  u.falt.forEach((f) => vidEnter(document.getElementById(`falt-${f.id}`), kolla));
+  document.getElementById(`falt-${u.falt[0].id}`).focus();
 }
 
 /* ================= Start ================= */
